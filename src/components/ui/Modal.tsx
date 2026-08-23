@@ -95,6 +95,10 @@ export function Modal({
     ? { hidden: { opacity: 0 }, visible: { opacity: 1 } }
     : { hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.2 } } };
 
+  if (typeof document === 'undefined') {
+    return null;
+  }
+
   return createPortal(
     <AnimatePresence>
       {open && (

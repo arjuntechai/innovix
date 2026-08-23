@@ -22,6 +22,12 @@ export function Header({ onCta }: HeaderProps) {
           <a href="#next-steps" className="text-sm text-[#A0A0A0] hover:text-[#E8E8E8] transition-colors duration-200">
             Next Steps
           </a>
+          <a href="#faq" className="text-sm text-[#A0A0A0] hover:text-[#E8E8E8] transition-colors duration-200">
+            FAQ
+          </a>
+          <a href="/insights" className="text-sm text-[#A0A0A0] hover:text-[#E8E8E8] transition-colors duration-200">
+            Insights
+          </a>
           {onCta && (
             <Button onClick={onCta} className="px-4 py-2 text-sm min-h-[36px]">
               Request Review

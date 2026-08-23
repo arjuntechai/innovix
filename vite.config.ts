@@ -2,13 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 import Sitemap from 'vite-plugin-sitemap';
+import { getPrerenderRoutes } from './src/content/articles';
 
-const dynamicRoutes = [
-  '/',
-  '/insights',
-  '/insights/the-trap-of-more-traffic',
-  '/insights/stop-designing-brochures'
-];
+const dynamicRoutes = getPrerenderRoutes();
 
 // https://vitejs.dev/config/
 export default defineConfig({

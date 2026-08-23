@@ -6,6 +6,8 @@ import { ProtectedRoute } from '@/components/ProtectedRoute';
 
 // Pages
 import { LandingPage } from '@/pages/LandingPage';
+import { Insights } from '@/pages/Insights';
+import { ArticlePage } from '@/pages/ArticlePage';
 import { Login } from '@/pages/auth/Login';
 import { DashboardLayout } from '@/pages/dashboard/DashboardLayout';
 import { Leads } from '@/pages/dashboard/Leads';
@@ -40,6 +42,8 @@ export const routes: RouteRecord[] = [
     element: <RootLayout />,
     children: [
       { index: true, element: <LandingPage /> },
+      { path: 'insights', element: <Insights /> },
+      { path: 'insights/:slug', element: <ArticlePage /> },
       { path: 'login', element: <Login /> },
       {
         path: 'dashboard',

@@ -1,0 +1,28 @@
+# Allow search & retrieval bots (crucial for AEO citations)
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
+# Allow training bots (opt-in to AI model training for max visibility)
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+
+# General crawlers (Googlebot, Bingbot, etc.)
+User-agent: *
+Allow: /
+
+# Point to the dynamically generated sitemap
+Sitemap: https://innovixdesigns.com/sitemap.xml

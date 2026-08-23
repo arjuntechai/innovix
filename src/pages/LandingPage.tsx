@@ -11,7 +11,9 @@ import { FinalCta } from '@/components/FinalCta';
 import { Footer } from '@/components/Footer';
 import { LeadModal } from '@/components/LeadModal';
 import { PrivacyModal } from '@/components/PrivacyModal';
+import { FAQSection } from '@/components/FAQSection';
 import type { LeadSource } from '@/lib/submitLead';
+import { buildFaqPageJsonLd, faq } from '@/content';
 
 import { Head } from 'vite-react-ssg';
 
@@ -41,26 +43,18 @@ export function LandingPage() {
   const openPrivacy = useCallback(() => setPrivacyOpen(true), []);
   const closePrivacy = useCallback(() => setPrivacyOpen(false), []);
 
-  const dummyJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [{
-      "@type": "Question",
-      "name": "Validation Question?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Validation Answer."
-      }
-    }]
-  };
+  const faqPageJsonLd = buildFaqPageJsonLd(faq.items);
 
   return (
     <>
       <Head>
+        <title>Innovix Designs — Melbourne Web Design for Business Owners</title>
+        <meta
+          name="description"
+          content="Melbourne web design for businesses with traffic but no inquiries. A website that doesn't convert isn't a design problem — it's an operational one."
+        />
         <link rel="canonical" href="https://innovixdesigns.com/" />
-        <script type="application/ld+json">
-          {JSON.stringify(dummyJsonLd)}
-        </script>
+        <script type="application/ld+json">{JSON.stringify(faqPageJsonLd)}</script>
       </Head>
       {/* Fixed scroll-progress bar */}
       <motion.div
@@ -75,6 +69,7 @@ export function LandingPage() {
         <HowWeThink id="philosophy" />
         <LeadMagnet onCta={() => openLead('checklist')} />
         <WhatHappensNext id="next-steps" />
+        <FAQSection />
         <FinalCta onCta={() => openLead('review-request')} />
       </main>
       <Footer onPrivacy={openPrivacy} />

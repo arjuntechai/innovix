@@ -124,6 +124,68 @@ export const footer = {
   privacyLink: 'Privacy Policy',
 } as const;
 
+export const faq = {
+  eyebrow: 'FAQ',
+  headline: 'Questions business owners ask when their website isn\u2019t converting',
+  items: [
+    {
+      question: 'Why does my website get traffic but no leads?',
+      answer:
+        'Traffic alone doesn\u2019t create inquiries. If messaging is unclear, the offer is buried, or the site doesn\u2019t match how you actually sell, visitors leave without acting. We diagnose that gap between what your business does and what your website communicates.',
+    },
+    {
+      question: 'Is this a design problem or something else?',
+      answer:
+        'Often it\u2019s operational, not cosmetic. Structure, clarity, positioning, and trust signals usually fail before aesthetics do. We fix the architecture and messaging first, then design supports the conversion path.',
+    },
+    {
+      question: 'Do I need more SEO before fixing my website?',
+      answer:
+        'Not usually. Pushing more traffic to a site that doesn\u2019t convert wastes budget. Fix why visitors don\u2019t inquire first; then SEO and ads amplify something that already works.',
+    },
+    {
+      question: 'How is Innovix Designs different from a typical web design agency?',
+      answer:
+        'We treat your website as a business system, not a brochure. We map your offers, audience, and sales process before design, so the site reflects how you actually operate and moves people toward a decision.',
+    },
+    {
+      question: 'What happens when I request a website review?',
+      answer:
+        'You submit a short form. We review your site before we speak, then schedule a 20\u201330 minute intro call with no pitch. You receive specific recommendations you can use whether or not we work together.',
+    },
+    {
+      question: 'How long does a website project take?',
+      answer:
+        'Timeline depends on scope and how quickly we align on messaging and structure. Most projects run several weeks from brief to handoff. We\u2019ll give you a realistic estimate after the review call.',
+    },
+    {
+      question: 'Do you work with businesses outside Melbourne?',
+      answer:
+        'Yes. We\u2019re based in Melbourne and work with Australian business owners remotely. Discovery and reviews happen online; deeper workshops can be in person when it makes sense.',
+    },
+    {
+      question: 'What does a website project typically cost?',
+      answer:
+        'Investment varies with complexity, number of pages, and integrations. We\u2019re not the cheapest option — we focus on sites built to generate inquiries, not template swaps. We\u2019ll discuss fit and budget openly on the intro call.',
+    },
+  ],
+} as const;
+
+export function buildFaqPageJsonLd(items: readonly { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: answer,
+      },
+    })),
+  };
+}
+
 interface LeadModalSourceCopy {
   heading: string;
   subtext: string;
