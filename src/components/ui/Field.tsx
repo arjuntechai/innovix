@@ -13,9 +13,8 @@ interface FieldBase {
 
 const inputBase =
   'w-full rounded-md bg-[#0A0A0A] border border-[#2A2A2A] px-4 py-3 text-[#E8E8E8] ' +
-  'placeholder:text-[#5A5A5A] transition-colors duration-200 focus-visible:outline-none ' +
-  'focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ' +
-  'focus-visible:ring-offset-[#0A0A0A] min-h-[44px]';
+  'placeholder:text-[#5A5A5A] transition-all duration-300 hover:border-accent/30 ' +
+  'focus:border-accent focus:bg-[#0E0E0E] focus:ring-2 focus:ring-accent/20 focus:outline-none min-h-[44px]';
 
 function Label({ htmlFor, children }: { htmlFor: string; children: ReactNode }) {
   return (
@@ -35,7 +34,7 @@ function ErrorText({ id, children }: { id: string; children: ReactNode }) {
 
 interface InputFieldProps
   extends FieldBase,
-    Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> {
+  Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> {
   id: string;
 }
 
@@ -62,7 +61,7 @@ InputField.displayName = 'InputField';
 
 interface TextareaFieldProps
   extends FieldBase,
-    Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'id'> {
+  Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'id'> {
   id: string;
 }
 
