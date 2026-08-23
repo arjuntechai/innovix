@@ -29,7 +29,7 @@ export default async function handler(req: Request) {
       const errorText = await response.text();
       console.error(`n8n webhook failed: ${response.status} ${response.statusText}`, errorText);
       return new Response(JSON.stringify({ error: 'Failed to send data to n8n' }), {
-        status: 502,
+        status: 500,
         headers: { 'Content-Type': 'application/json' },
       });
     }
