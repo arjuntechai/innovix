@@ -1,8 +1,8 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
 import * as Sentry from '@sentry/react';
-import App from './App.tsx';
 import './index.css';
+import { ViteReactSSG } from 'vite-react-ssg';
+import { routes } from './App.tsx';
 
 Sentry.init({
   dsn: import.meta.env.VITE_SENTRY_DSN,
@@ -15,15 +15,9 @@ Sentry.init({
   replaysOnErrorSampleRate: 1.0,
 });
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Sentry.ErrorBoundary fallback={({error, componentStack, resetError}) => (
-      <div style={{ padding: '20px' }}>
-        <h2>An error occurred.</h2>
-        <button onClick={() => Sentry.showReportDialog({ eventId: Sentry.lastEventId() })}>Report feedback</button>
-      </div>
-    )}>
-      <App />
-    </Sentry.ErrorBoundary>
-  </StrictMode>
+export const createRoot = ViteReactSSG(
+  { routes, base: import.meta.env.BASE_URL },
+  ({ app, router, routes, isClient, initialState }) => {
+    // Sentry error boundary can be added inside App or RootLayout if needed.
+  }
 );

@@ -13,6 +13,8 @@ import { LeadModal } from '@/components/LeadModal';
 import { PrivacyModal } from '@/components/PrivacyModal';
 import type { LeadSource } from '@/lib/submitLead';
 
+import { Head } from 'vite-react-ssg';
+
 export function LandingPage() {
   const [leadOpen, setLeadOpen] = useState(false);
   const [leadSource, setLeadSource] = useState<LeadSource>('review-request');
@@ -39,8 +41,27 @@ export function LandingPage() {
   const openPrivacy = useCallback(() => setPrivacyOpen(true), []);
   const closePrivacy = useCallback(() => setPrivacyOpen(false), []);
 
+  const dummyJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "Validation Question?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Validation Answer."
+      }
+    }]
+  };
+
   return (
     <>
+      <Head>
+        <link rel="canonical" href="https://innovixdesigns.com/" />
+        <script type="application/ld+json">
+          {JSON.stringify(dummyJsonLd)}
+        </script>
+      </Head>
       {/* Fixed scroll-progress bar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-[2px] bg-accent origin-left z-[9999]"
