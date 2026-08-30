@@ -1,4 +1,4 @@
-import { site } from '@/content';
+import { site } from '../content';
 
 export interface ArticleSection {
   heading?: string;
