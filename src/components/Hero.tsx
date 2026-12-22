@@ -16,7 +16,9 @@ export function Hero({ onCta }: HeroProps) {
   const containerVariants: Variants = prefersReducedMotion
     ? { hidden: { opacity: 1 }, visible: { opacity: 1 } }
     : {
-      hidden: { opacity: 0 },
+      // Keep opacity at 1: this state is prerendered into the HTML, so hiding it
+      // would leave a black screen until the JS bundle loads.
+      hidden: { opacity: 1 },
       visible: {
         opacity: 1,
         transition: {
@@ -29,7 +31,7 @@ export function Hero({ onCta }: HeroProps) {
   const itemVariants: Variants = prefersReducedMotion
     ? { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0 } }
     : {
-      hidden: { opacity: 0, y: 16 },
+      hidden: { opacity: 1, y: 16 },
       visible: {
         opacity: 1,
         y: 0,

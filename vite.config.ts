@@ -49,7 +49,10 @@ export default defineConfig(({ mode }) => {
       } : {},
     },
     ssgOptions: {
-      script: 'async',
+      // Must not be 'async': the bundle would race the inline script at the end of
+      // <body> that sets the SSG hash/hydration data, and crash the app on load.
+      // As a module script, 'sync' is still deferred until the HTML is parsed.
+      script: 'sync',
       formatting: 'minify',
       includedRoutes(paths, routes) {
         return dynamicRoutes;
